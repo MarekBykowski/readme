@@ -241,3 +241,58 @@ if has("cscope")
     "set ttimeoutlen=100
 
 endif
+
+" --- LSP (clangd) ---
+" Use clangd-20 if installed (Ubuntu), otherwise plain clangd (CentOS/RHEL),
+" with a background index of the whole project
+let s:clangd = executable('clangd-20') ? 'clangd-20' : 'clangd'
+let g:lsp_settings = {'clangd': {'cmd': [s:clangd, '--background-index']}}
+
+" --- Navigation ---
+" Jump to definition (back with Ctrl-T or Ctrl-O)
+nmap gd <plug>(lsp-definition)
+" Jump to declaration (e.g. the prototype in a .h file)
+nmap gD <plug>(lsp-declaration)
+" Jump to the definition of the symbol's type (e.g. the struct of a variable)
+nmap gy <plug>(lsp-type-definition)
+" Show definition in a popup without leaving the current place
+nmap <leader>p <plug>(lsp-peek-definition)
+
+" --- Who uses what ---
+" List all references to the symbol (calls, declarations, reads/writes)
+nmap gr <plug>(lsp-references)
+" List functions that call this function (incoming call hierarchy)
+nmap gh <plug>(lsp-call-hierarchy-incoming)
+" List functions called by this function (outgoing call hierarchy)
+nmap gH <plug>(lsp-call-hierarchy-outgoing)
+
+" --- Info ---
+" Show type / signature / docs of the symbol under cursor in a popup
+nmap K  <plug>(lsp-hover)
+" List all symbols (functions, structs, globals) in the current file
+nmap <leader>s <plug>(lsp-document-symbol-search)
+" Search symbols across the whole project
+nmap <leader>S <plug>(lsp-workspace-symbol-search)
+
+" --- Diagnostics (compiler errors/warnings) ---
+" Jump to next / previous error or warning
+nmap ]g <plug>(lsp-next-diagnostic)
+nmap [g <plug>(lsp-previous-diagnostic)
+" List all errors and warnings in the current file
+nmap <leader>e <plug>(lsp-document-diagnostics)
+
+" --- Editing ---
+" Rename the symbol everywhere in the project
+nmap <leader>rn <plug>(lsp-rename)
+" Show available code actions (the 'A>' sign), e.g. expand macro
+nmap <leader>a <plug>(lsp-code-action)
+
+" --- Result lists (quickfix / location list) ---
+" Next / previous entry in the quickfix list
+nnoremap ]q :cnext<CR>
+nnoremap [q :cprevious<CR>
+" Next / previous entry in the location list
+nnoremap ]l :lnext<CR>
+nnoremap [l :lprevious<CR>
+" Close both quickfix and location list windows
+nnoremap <leader>q :cclose<bar>lclose<CR>
