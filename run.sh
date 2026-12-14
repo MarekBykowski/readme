@@ -6,18 +6,6 @@ if [[ ! -d ~/.vim/bundle/nerdtree ]]; then
 	git clone https://github.com/preservim/nerdtree.git ~/.vim/bundle/nerdtree
 fi
 
-# clangd (LSP) + bear (generates compile_commands.json)
-if command -v apt >/dev/null; then
-	sudo apt install -y clangd-20 bear
-elif command -v dnf >/dev/null; then
-	sudo dnf install -y epel-release		  # bear is in EPEL
-	sudo dnf install -y clang-tools-extra bear
-fi
-
-# vim-lsp plugins (pathogen)
-git clone https://github.com/prabirshrestha/vim-lsp ~/.vim/bundle/vim-lsp
-git clone https://github.com/mattn/vim-lsp-settings ~/.vim/bundle/vim-lsp-settings
-
 test -d ~/.ssh && cp config ~/.ssh
 
 # add cs_func to .bashrc only once
