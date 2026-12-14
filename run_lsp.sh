@@ -13,8 +13,10 @@ clone() {
 
 # clangd (LSP server) + bear (generates compile_commands.json)
 if command -v apt >/dev/null; then
-	sudo apt update
-	sudo apt install -y clangd-20 bear
+	sudo apt-get update
+	# clangd-20 only exists on newer Ubuntu; fall back to the distro's clangd
+	if apt-cache show clangd-20 >/dev/null 2>&1; then c=clangd-20; else c=clangd; fi
+	sudo apt install -y "$c" bear
 elif command -v dnf >/dev/null; then
 	sudo dnf install -y epel-release          # bear is in EPEL
 	sudo dnf install -y clang-tools-extra bear
@@ -31,4 +33,6 @@ Done. Next steps:
   - Vim:          open a .c file, :LspStatus  -> clangd: running
 Cheat sheet: $WIKI#6-cheat-sheet
 Quick test:  $WIKI#7-quick-test
+
+If error, run/re-run ./run.sh before $0
 EOT
