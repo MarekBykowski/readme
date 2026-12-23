@@ -23,6 +23,16 @@ alias cs=cs_func
 EOF
 fi
 
+# A shell spwaning from NERDTree shows "(nerdtree)" in the prompt
+if ! grep -q "NERDTREE_SHELL" ~/.bashrc; then
+	cat << 'EOF' >> ~/.bashrc
+# A shell from NERDTree shows (nerdtree) in the prompt, exit goes back to NERDTree
+if [[ -n $NERDTREE_SHELL ]]; then
+	PS1="(nerdtree) $PS1"
+fi
+EOF
+fi
+
 # Install tmux plugin manager
 test -d ~/.tmux/plugins/tpm && rm -rf ~/.tmux/plugins/tpm
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
