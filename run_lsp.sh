@@ -1,7 +1,5 @@
 #!/bin/bash
 
-WIKI='https://github.com/MarekBykowski/readme/wiki/LSP-%28clangd%29-for-Vim-and-Neovim---Copilot-chat'
-
 # clone or update a git repo
 clone() {
 	if [[ -d "$2/.git" ]]; then
@@ -31,8 +29,8 @@ cat << EOT
 Done. Next steps:
   - per project:  make clean && bear -- make   (U-Boot: make, then ./scripts/gen_compile_commands.py)
   - Vim:          open a .c file, :LspStatus  -> clangd: running
-Cheat sheet: $WIKI#6-cheat-sheet
-Quick test:  $WIKI#7-quick-test
+Cheat sheet: https://github.com/MarekBykowski/readme/wiki/LSP-%28clangd%29-for-Vim-and-Neovim---Copilot-chat#6-cheat-sheet
+Quick test:  https://github.com/MarekBykowski/readme/wiki/LSP-%28clangd%29-for-Vim-and-Neovim---Copilot-chat#7-quick-test
 
 If error, run/re-run ./run.sh before $0
 EOT
