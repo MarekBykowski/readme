@@ -247,6 +247,8 @@ endif
 " with a background index of the whole project
 let s:clangd = executable('clangd-20') ? 'clangd-20' : 'clangd'
 let g:lsp_settings = {'clangd': {'cmd': [s:clangd, '--background-index']}}
+" clangd diagnostics off; gd, gr, K still work
+let g:lsp_diagnostics_enabled = 0
 
 " --- Navigation ---
 " Jump to definition (back with Ctrl-T or Ctrl-O)
