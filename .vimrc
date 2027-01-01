@@ -268,34 +268,6 @@ nmap gh <plug>(lsp-call-hierarchy-incoming)
 " List functions called by this function (outgoing call hierarchy)
 nmap gH <plug>(lsp-call-hierarchy-outgoing)
 
-" --- Ctrl-\ keys: the same keys for clangd and cscope ---
-" s g c d are answered by clangd or by cscope, \l switches (clangd at start)
-let g:nav_use_lsp = 1
-
-function! NavKey(letter, lsp_name) abort
-	" clangd handles only C files here; .S files always use cscope
-	if g:nav_use_lsp && &filetype ==# 'c'
-		return "\<Plug>(" . a:lsp_name . ")"
-	endif
-	return ":cs find " . a:letter . " " . expand('<cword>') . "\<CR>"
-endfunction
-
-function! NavToggle() abort
-	let g:nav_use_lsp = !g:nav_use_lsp
-	echo 'Ctrl-\ uses ' . (g:nav_use_lsp ? 'clangd' : 'cscope')
-endfunction
-
-" These replace the cscope maps for the same keys set earlier in this file
-nmap <expr> <C-\>s NavKey('s', 'lsp-references')
-nmap <expr> <C-\>g NavKey('g', 'lsp-definition')
-nmap <expr> <C-\>c NavKey('c', 'lsp-call-hierarchy-incoming')
-nmap <expr> <C-\>d NavKey('d', 'lsp-call-hierarchy-outgoing')
-
-nnoremap <leader>l :call NavToggle()<CR>
-" clangd only: cscope has no such search, so \l does not change these
-nmap <C-\>D <plug>(lsp-declaration)
-nmap <C-\>y <plug>(lsp-type-definition)
-
 " --- Info ---
 " Show type / signature / docs of the symbol under cursor in a popup
 nmap K  <plug>(lsp-hover)
